@@ -1,0 +1,27 @@
+# Local terraform dirs
+.terraform/
+
+# State
+*.tfstate
+*.tfstate.backup
+*.tfplan.json
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Secrets
+*.tfvars
+*.tfvars.json
+!envs/**/dev.tfvars
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.tfstate.lock.info
+
+# CLI conf
+.terraformrc
+terraform.rc

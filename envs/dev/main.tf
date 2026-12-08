@@ -1,21 +1,28 @@
-variable "location" {
-  type = string
-  default = "westus2"
-}
-
-variable "vnet_cidr" {
-  type = string
-  default = "10.0.0.0/16"
-}
-
 resource "azurerm_resource_group" "dev" {
-  name = "rg-net-dev"
+  name     = "rg-net-dev"
   location = var.location
 }
 
-resource "azurerm_virtual_network" "dev" {
-  name = "vnet-dev"
-  location = azurerm_resource_group.dev.location
+data "azurerm_client_config" "current" {}
+
+module "network" {
+  source = "../../modules/network"
+
+  location            = var.location
   resource_group_name = azurerm_resource_group.dev.name
-  address_space = [var.vnet_cidr]
+  hub_cidr            = var.hub_cidr
+  spoke_cidr          = var.spoke_cidr
+  subnets             = var.subnets
+}
+
+module "key_vault" {
+  source = "../../modules/key-vault"
+
+  name                = var.key_vault_name
+  location            = var.location
+  resource_group_name = azurerm_resource_group.dev.name
+  tenant_id           = data.azurerm_client_config.current.tenant_id
+  subnet_id           = module.network.subnet_ids["pe"]
+  virtual_network_ids = module.network.vnet_ids
+  admin_object_id     = data.azurerm_client_config.current.object_id
 }

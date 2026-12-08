@@ -1,0 +1,7 @@
+output "vault_uri" {
+  value = azurerm_key_vault.this.vault_uri
+}
+
+output "private_endpoint_ip" {
+  value = azurerm_private_endpoint.key_vault.private_service_connection[0].private_ip_address
+}

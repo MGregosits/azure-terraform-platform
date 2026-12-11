@@ -1,3 +1,4 @@
+# tflint-ignore: azurerm_resources_missing_prevent_destroy # lab vault is destroyed after every session
 resource "azurerm_key_vault" "this" {
   name                          = var.name
   location                      = var.location

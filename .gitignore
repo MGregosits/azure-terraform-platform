@@ -10,6 +10,9 @@
 crash.log
 crash.*.log
 
+#Plans
+*.tfplan
+
 # Secrets
 *.tfvars
 *.tfvars.json

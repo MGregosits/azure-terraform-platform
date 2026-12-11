@@ -24,5 +24,15 @@ module "key_vault" {
   tenant_id           = data.azurerm_client_config.current.tenant_id
   subnet_id           = module.network.subnet_ids["pe"]
   virtual_network_ids = module.network.vnet_ids
-  admin_object_id     = data.azurerm_client_config.current.object_id
+  admin_object_id     = var.key_vault_admin_object_id
+}
+
+module "container_app" {
+  source = "../../modules/container-app"
+
+  name                     = "dev"
+  location                 = var.location
+  resource_group_name      = azurerm_resource_group.dev.name
+  infrastructure_subnet_id = module.network.subnet_ids["apps"]
+  probe_host               = "${var.key_vault_name}.vault.azure.net"
 }

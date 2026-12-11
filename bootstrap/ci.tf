@@ -3,12 +3,18 @@ variable "github_repository" {
   default = "MGregosits/azure-terraform-platform"
 }
 
+variable "github_oidc_repository" {
+  type        = string
+  default     = "MGregosits@100145203/azure-terraform-platform@1481223732"
+  description = "Owner and repository in the OIDC sub claim, including the numeric IDs GitHub adds in the immutable subject format."
+}
+
 data "azurerm_subscription" "current" {}
 
 locals {
   github_subjects = {
-    plan  = "repo:${var.github_repository}:pull_request"
-    apply = "repo:${var.github_repository}:environment:dev"
+    plan  = "repo:${var.github_oidc_repository}:pull_request"
+    apply = "repo:${var.github_oidc_repository}:environment:dev"
   }
 }
 

@@ -1,5 +1,5 @@
 variable "github_repository" {
-  type = string
+  type    = string
   default = "MGregosits/azure-terraform-platform"
 }
 

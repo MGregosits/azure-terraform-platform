@@ -19,3 +19,7 @@ variable "subnets" {
   type        = any
   description = "The contract is in the modules/network variable."
 }
+
+variable "key_vault_admin_object_id" {
+  type = string
+}

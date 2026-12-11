@@ -1,7 +1,8 @@
-location       = "westus2"
-hub_cidr       = "10.0.0.0/16"
-spoke_cidr     = "10.1.0.0/16"
-key_vault_name = "kvmgdev2026"
+location                  = "westus2"
+hub_cidr                  = "10.0.0.0/16"
+spoke_cidr                = "10.1.0.0/16"
+key_vault_name            = "kvmgdev2026"
+key_vault_admin_object_id = "e297c9a8-fd13-45f1-8f83-07e2283180d6"
 
 subnets = {
   shared = {

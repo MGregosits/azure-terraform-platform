@@ -42,6 +42,18 @@ jobs:
           tflint --init --config "$GITHUB_WORKSPACE/.tflint.hcl"
           tflint --recursive --config "$GITHUB_WORKSPACE/.tflint.hcl"
 
+      - name: test
+        working-directory: modules/network
+        run: |
+          terraform init -backend=false -input=false
+          terraform test
+
+      - name: prod plan
+        working-directory: envs/prod
+        run: |
+          terraform init -input=false
+          terraform plan -input=false -lock-timeout=10m -var-file=prod.tfvars
+
       - name: init
         working-directory: envs/dev
         run: terraform init -input=false

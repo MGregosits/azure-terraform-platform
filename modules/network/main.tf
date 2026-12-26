@@ -113,6 +113,20 @@ resource "azurerm_network_security_group" "this" {
       destination_address_prefix = security_rule.value.destination_address_prefix
     }
   }
+  lifecycle {
+    precondition {
+      condition = alltrue([
+        for rule in each.value.nsg_rules :
+        !(
+          rule.access == "Allow" &&
+          rule.direction == "Inbound" &&
+          contains(["*", "0.0.0.0/0", "Internet", "internet"], rule.source_address_prefix) &&
+          contains(["*", "22", "3389"], rule.destination_port_range)
+        )
+      ])
+      error_message = "The ${each.key} NSG must not allow SSH or RDP from the internet."
+    }
+  }
 }
 
 resource "azurerm_subnet_network_security_group_association" "this" {

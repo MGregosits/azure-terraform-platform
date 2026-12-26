@@ -17,6 +17,7 @@ crash.*.log
 *.tfvars
 *.tfvars.json
 !envs/**/dev.tfvars
+!envs/**/prod.tfvars
 
 # Local overrides
 override.tf
